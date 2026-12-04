@@ -131,48 +131,24 @@ HarmonyOS 5.x 设备装不上本版，请用 1.2.0H（API 12 基线）。
 注意写法：`compatibleSdkVersion` 是**纯版本号**（`26.0.0`），写成 `26.0.0(26)` 会被 hvigor
 判为 `api version parameter is illegal`。
 
-## 五、目录结构
+## 五、目录结构与文件说明
 
-```
-maimaihelper-harmony/
-├── AppScope/
-│   ├── app.json5                     包名、版本、图标
-│   └── resources/base/media/app_icon.png
-├── entry/
-│   ├── build-profile.json5
-│   ├── hvigorfile.ts
-│   └── src/main/
-│       ├── module.json5              入口 Ability、INTERNET 权限
-│       ├── ets/
-│       │   ├── entryability/EntryAbility.ets   启动时读配置 + setColorMode
-│       │   ├── common/
-│       │   │   ├── Config.ets        默认地址、上限、版本号
-│       │   │   ├── Store.ets         preferences 持久化（含范围收敛）
-│       │   │   ├── Net.ets           取图 / 取 JSON / base64 / PixelMap
-│       │   │   ├── Qr.ets            Core Vision Kit 本地识别
-│       │   │   ├── Status.ets        状态接口解析
-│       │   │   ├── Theme.ets         深浅色（系统 setColorMode）
-│       │   │   ├── Material.ets      沉浸光感材质（ImmersiveMaterial 三档 + 兜底）
-│       │   │   └── Util.ets          时间格式、URL 校验
-│       │   ├── pages/Index.ets       状态机 + 定时器 + 三个页签
-│       │   └── views/
-│       │       ├── HomeView.ets      二维码卡片、双倒计时、解析结果
-│       │       ├── StatusView.ets    服务器状态
-│       │       └── SettingsView.ets  服务端、取码参数、外观、语言
-│       └── resources/
-│           ├── base/element/{string,color}.json
-│           ├── dark/element/color.json      深色配色
-│           ├── en_US/element/string.json
-│           └── zh_TW/element/string.json
-├── hvigor/hvigor-config.json5
-├── build-profile.json5
-├── hvigorfile.ts
-├── oh-package.json5
-├── build_hap.bat                     Windows 双击入口（转发到 build_hap_win.sh）
-├── build_hap_win.sh                  Windows 一站式构建 + 自签（用 DevEco 自带 hvigor）
-├── build_hap.sh                      Linux/macOS 一站式构建 + 自签（command-line-tools）
-└── sign_local.sh                     本地 CA 签名脚本（可换成 AGC 证书）
-```
+| 目录 / 文件 | 作用 |
+|---|---|
+| `AppScope/` | 应用级配置：包名、版本、图标。`app.json5` 里的 `versionName` 决定构建产物文件名 |
+| `entry/src/main/module.json5` | 模块声明：入口 Ability、INTERNET 权限、网络安全配置、沉浸光感所需能力 |
+| `entry/src/main/ets/entryability/` | 应用启动入口：读配置、设定深浅色、开启沉浸式、加载首页 |
+| `entry/src/main/ets/pages/` | `Index.ets`：页面容器 + 业务状态机（取码流程、双定时器、剪贴板、本地识别） |
+| `entry/src/main/ets/views/` | 三个纯展示组件：主界面 / 服务器状态 / 设置 |
+| `entry/src/main/ets/common/` | 公共逻辑：配置常量、网络、二维码识别、状态解析、持久化、主题、沉浸材质、工具函数 |
+| `entry/src/main/resources/` | 文案（简中 / 繁中 / 英文各 87 条）、配色（浅色 / 深色各 17 条）、图标、路由与网络配置 |
+| `build-profile.json5` | 构建总配置。`compatibleSdkVersion` 固定 `26.0.0`——沉浸光感 `@ohos.arkui.uiMaterial` 是 API 26 才有的，调低会直接编不过 |
+| `build_hap.sh` / `build_hap_win.sh` / `build_hap.bat` | 三平台构建入口：Linux/macOS 走命令行工具，Windows 走 DevEco 自带 hvigor，`.bat` 只做转发 |
+| `sign_local.sh` | 本地三级 CA 自签脚本，签完自动 `verify-app` 自检 |
+| `preview-hap-*.png` | 界面预览图，用于对齐视觉，不参与编译 |
+| `LICENSE` / `.gitignore` | GPL-3.0 全文；忽略规则（构建产物、签名材料、`.hap` 均不入库） |
+
+**每个文件的具体作用、关键内容和修改注意事项，见 [FILES.md](FILES.md) —— 51 个文件逐一说明。**
 
 ## 六、行为细节
 
