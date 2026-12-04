@@ -1,0 +1,10 @@
+# DevEco Studio
+/.hvigor/
+/.idea/
+/oh_modules/
+/build/
+**/build/
+/local.properties
+*.hap
+*.hsp
+*.har

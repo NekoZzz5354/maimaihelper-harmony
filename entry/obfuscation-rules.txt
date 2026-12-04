@@ -1,0 +1,3 @@
+# 默认不启用混淆：接口字段直接映射服务端 JSON，混淆后不易排查
+-enable-property-obfuscation
+-enable-toplevel-obfuscation

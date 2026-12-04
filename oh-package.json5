@@ -1,0 +1,11 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "maimaihelper",
+  "version": "2.3.0R",
+  "description": "MaimaiHelper Plus for HarmonyOS NEXT",
+  "main": "",
+  "author": "cdms",
+  "license": "GPL-3.0",
+  "dependencies": {},
+  "devDependencies": {}
+}

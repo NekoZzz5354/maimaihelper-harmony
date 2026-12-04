@@ -1,0 +1,352 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "MaimaiHelper Plus entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Maimai DX QR helper"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "MaimaiHelper Plus"
+    },
+    {
+      "name": "tab_home",
+      "value": "Home"
+    },
+    {
+      "name": "tab_status",
+      "value": "Server"
+    },
+    {
+      "name": "tab_settings",
+      "value": "Settings"
+    },
+    {
+      "name": "app_title",
+      "value": "MaimaiHelper Plus"
+    },
+    {
+      "name": "qr_expire_in",
+      "value": "Expires in"
+    },
+    {
+      "name": "qr_next_in",
+      "value": "Next in"
+    },
+    {
+      "name": "qr_expired_chip",
+      "value": "Expired"
+    },
+    {
+      "name": "qr_waiting_chip",
+      "value": "Waiting"
+    },
+    {
+      "name": "action_fetch",
+      "value": "Get QR code"
+    },
+    {
+      "name": "action_refetch",
+      "value": "Get a new code"
+    },
+    {
+      "name": "action_parse",
+      "value": "Decode"
+    },
+    {
+      "name": "action_copy",
+      "value": "Copy"
+    },
+    {
+      "name": "state_idle_title",
+      "value": "No QR code yet"
+    },
+    {
+      "name": "state_idle_detail",
+      "value": "Tap the button below to request one from the server"
+    },
+    {
+      "name": "state_loading_title",
+      "value": "Fetching"
+    },
+    {
+      "name": "state_loading_detail",
+      "value": "Requesting the QR image from the server"
+    },
+    {
+      "name": "state_expired_title",
+      "value": "QR code expired"
+    },
+    {
+      "name": "state_expired_detail",
+      "value": "Hidden for safety — tap to get a new one"
+    },
+    {
+      "name": "state_offline_title",
+      "value": "No network"
+    },
+    {
+      "name": "state_offline_detail",
+      "value": "Check your connection and retry"
+    },
+    {
+      "name": "state_unset_title",
+      "value": "Server not configured"
+    },
+    {
+      "name": "state_unset_detail",
+      "value": "Fill in the server address and token in Settings"
+    },
+    {
+      "name": "result_title",
+      "value": "Decoded content"
+    },
+    {
+      "name": "settings_connection",
+      "value": "Server"
+    },
+    {
+      "name": "settings_connection_desc",
+      "value": "Address, token and fetch options"
+    },
+    {
+      "name": "settings_server_url",
+      "value": "Server address"
+    },
+    {
+      "name": "settings_server_token",
+      "value": "Token"
+    },
+    {
+      "name": "settings_auto_refresh",
+      "value": "Auto refresh"
+    },
+    {
+      "name": "settings_auto_refresh_desc",
+      "value": "Fetch a new code on a timer"
+    },
+    {
+      "name": "settings_interval",
+      "value": "Interval (seconds)"
+    },
+    {
+      "name": "settings_ttl",
+      "value": "Lifetime (seconds)"
+    },
+    {
+      "name": "settings_appearance",
+      "value": "Appearance"
+    },
+    {
+      "name": "settings_theme",
+      "value": "Theme"
+    },
+    {
+      "name": "theme_auto",
+      "value": "System"
+    },
+    {
+      "name": "theme_light",
+      "value": "Light"
+    },
+    {
+      "name": "theme_dark",
+      "value": "Dark"
+    },
+    {
+      "name": "settings_language",
+      "value": "Language"
+    },
+    {
+      "name": "settings_about",
+      "value": "About"
+    },
+    {
+      "name": "settings_version",
+      "value": "Version"
+    },
+    {
+      "name": "settings_license",
+      "value": "License"
+    },
+    {
+      "name": "settings_license_desc",
+      "value": "GPL-3.0 · community UI build"
+    },
+    {
+      "name": "status_title",
+      "value": "Maimai DX server status"
+    },
+    {
+      "name": "status_loading",
+      "value": "Loading status"
+    },
+    {
+      "name": "status_error",
+      "value": "Failed to load status"
+    },
+    {
+      "name": "status_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "status_summary",
+      "value": "Summary"
+    },
+    {
+      "name": "status_services",
+      "value": "Services"
+    },
+    {
+      "name": "status_latency",
+      "value": "Latency"
+    },
+    {
+      "name": "status_updated",
+      "value": "Updated %s"
+    },
+    {
+      "name": "status_source",
+      "value": "Source: isMaiDown · public API"
+    },
+    {
+      "name": "save",
+      "value": "Save"
+    },
+    {
+      "name": "cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "confirm",
+      "value": "OK"
+    },
+    {
+      "name": "toast_saved",
+      "value": "Saved"
+    },
+    {
+      "name": "toast_copied",
+      "value": "Copied"
+    },
+    {
+      "name": "toast_copy_failed",
+      "value": "Nothing to copy"
+    },
+    {
+      "name": "toast_parse_failed",
+      "value": "No QR code recognised"
+    },
+    {
+      "name": "toast_fetch_failed",
+      "value": "Fetch failed: %s"
+    },
+    {
+      "name": "toast_bad_url",
+      "value": "Enter a full http(s) address"
+    },
+    {
+      "name": "expire_hint",
+      "value": "Hidden on expiry — fetch a new one"
+    },
+    {
+      "name": "parse_local",
+      "value": "On-device (Core Vision Kit)"
+    },
+    {
+      "name": "settings_material",
+      "value": "Immersive material"
+    },
+    {
+      "name": "material_bar_switch",
+      "value": "Tab bar material"
+    },
+    {
+      "name": "material_bar_switch_desc",
+      "value": "Turn off to use the plain frosted bar"
+    },
+    {
+      "name": "material_level",
+      "value": "Device level"
+    },
+    {
+      "name": "material_level_note",
+      "value": "Determined by device hardware, read-only"
+    },
+    {
+      "name": "material_level_high",
+      "value": "High"
+    },
+    {
+      "name": "material_level_medium",
+      "value": "Medium"
+    },
+    {
+      "name": "material_level_low",
+      "value": "Low"
+    },
+    {
+      "name": "material_level_unknown",
+      "value": "Unknown"
+    },
+    {
+      "name": "material_style",
+      "value": "Material thickness"
+    },
+    {
+      "name": "material_style_note",
+      "value": "Affects thickness only, unrelated to the device level above"
+    },
+    {
+      "name": "material_style_ultra_thin",
+      "value": "Ultra thin"
+    },
+    {
+      "name": "material_style_thin",
+      "value": "Thin"
+    },
+    {
+      "name": "material_style_regular",
+      "value": "Regular"
+    },
+    {
+      "name": "material_style_thick",
+      "value": "Thick"
+    },
+    {
+      "name": "material_style_ultra_thick",
+      "value": "Ultra thick"
+    },
+    {
+      "name": "material_app_state",
+      "value": "App-level state"
+    },
+    {
+      "name": "material_state_enable",
+      "value": "Enabled"
+    },
+    {
+      "name": "material_state_disable",
+      "value": "Disabled"
+    },
+    {
+      "name": "material_state_default",
+      "value": "Default"
+    },
+    {
+      "name": "material_state_unknown",
+      "value": "Unknown"
+    },
+    {
+      "name": "material_unsupported",
+      "value": "Immersive material is not supported on this device"
+    },
+    {
+      "name": "material_disabled_hint",
+      "value": "Disabled at app level (ohos.arkui.UIMaterial.state), per-component settings have no effect"
+    }
+  ]
+}

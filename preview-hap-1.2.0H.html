@@ -1,0 +1,142 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9EBEE;font-family:"Noto Sans CJK SC","Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.strip{display:flex;gap:36px;padding:36px 42px;align-items:flex-start}
+.cell{display:flex;flex-direction:column;gap:10px}
+.label{font-size:13.5px;color:#5F6368;font-weight:500;padding-left:4px}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;
+  box-shadow:0 20px 48px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.light{background:#F1F3F5;color:#182431;--card:#fff;--alt:#F5F6F8;--muted:#66707A;--chip:#EAECEF;--brand:#0A59F7;--tonal:#E8F0FE;--line:#E4E6E8;--on:#fff}
+.dark{background:#000;color:#E8EAED;--card:#1C1C1E;--alt:#262628;--muted:#9AA0A6;--chip:#2A2A2C;--brand:#4C8DFF;--tonal:#12233D;--line:#2E2E30;--on:#0A1220}
+/* 沉浸：状态栏透明，内容顶到屏幕边 */
+.statusbar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 26px 6px;font-size:13px;font-weight:600;opacity:.92;flex:none}
+.sb-r{display:flex;gap:6px;align-items:center;font-size:11px}
+.bars{display:flex;gap:2px;align-items:flex-end}
+.bars i{width:3px;background:currentColor;border-radius:1px;display:block}
+.batt{width:22px;height:11px;border:1.4px solid currentColor;border-radius:3px;position:relative;opacity:.9}
+.batt:after{content:"";position:absolute;inset:2px;right:4px;background:currentColor;border-radius:1px}
+.hdr{padding:6px 22px 10px;font-size:24px;font-weight:800;letter-spacing:-.3px;flex:none}
+.body{flex:1;padding:0 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.chips{display:flex;gap:8px;justify-content:center;height:30px;align-items:center}
+.chip{font-size:12px;color:var(--muted);background:var(--chip);border-radius:999px;padding:6px 12px}
+.qrcard{background:var(--card);border-radius:24px;padding:14px}
+.qrbox{background:#fff;border-radius:20px;padding:12px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.qr{width:100%;height:100%;border-radius:10px;
+  background:
+   repeating-linear-gradient(90deg,#101418 0 8px,transparent 8px 16px),
+   repeating-linear-gradient(0deg,#101418 0 8px,transparent 8px 16px);
+  background-blend-mode:multiply;opacity:.92;border-radius:10px}
+.actions{display:flex;gap:12px}
+.btn{flex:1;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500}
+.btn.p{background:var(--brand);color:var(--on)}
+.btn.s{background:var(--tonal);color:var(--brand)}
+.cards{display:flex;gap:10px}
+.mini{flex:1;background:var(--card);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.mini .k{font-size:11px;color:var(--muted)}
+.mini .v{font-size:16px;font-weight:700}
+/* 官方 Tabs：通栏页签 + 系统材质（barBackgroundBlurStyle）+ 系统符号 */
+.tabwrap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.tabbar{height:80px;display:flex;align-items:flex-start;padding:6px 8px 0;
+  background-color:rgba(255,255,255,.74);backdrop-filter:blur(28px) saturate(180%);
+  border-top:.5px solid var(--line)}
+.dark .tabbar{background-color:rgba(28,28,30,.72)}
+.tab{flex:1;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted)}
+.tab.on{color:var(--brand)}
+.tab span{font-size:10px}
+.tab.on span{font-weight:600}
+.tab svg{width:23px;height:23px;fill:currentColor}
+.gesture{height:24px;background:rgba(255,255,255,.74);backdrop-filter:blur(28px);display:flex;align-items:center;justify-content:center}
+.dark .gesture{background:rgba(28,28,30,.72)}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:currentColor;opacity:.35}
+.hint{font-size:12px;color:#6B7075;width:390px;line-height:1.6}
+.pill-note{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;font-size:11px;color:#fff;
+  background:rgba(0,0,0,.72);padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px)}
+</style></head>
+<body>
+<div class="strip">
+
+  <div class="cell">
+    <div class="label">浅色 · 取码页（官方 Tabs + 系统材质）</div>
+    <div class="phone light">
+      <div class="statusbar"><span>9:41</span><div class="sb-r"><div class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></div><span>5G</span><div class="batt"></div></div></div>
+      <div class="hdr">MaimaiHelper Plus</div>
+      <div class="body">
+        <div class="chips"><div class="chip">00:04:12 后失效</div><div class="chip">00:00:38 后自动获取</div></div>
+        <div class="qrcard"><div class="qrbox"><div class="qr"></div></div></div>
+        <div class="actions"><div class="btn p">重新获取</div><div class="btn s">解析二维码</div></div>
+        <div class="cards">
+          <div class="mini"><div class="k">自动获取</div><div class="v">60 秒</div></div>
+          <div class="mini"><div class="k">有效期</div><div class="v">300 秒</div></div>
+        </div>
+      </div>
+      <div class="tabwrap">
+        <div class="tabbar">
+          <div class="tab on">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2 3.6 10v10.2h6V14h4.8v6.2h6V10z"/></svg><span>取码</span>
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><path d="M12 4.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 6.4c3.4 0 6.2 1.3 7.4 3.1l-2 2c-.7-1.2-2.8-2.2-5.4-2.2s-4.7 1-5.4 2.2l-2-2c1.2-1.8 4-3.1 7.4-3.1z"/></svg><span>状态</span>
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2zm8.3 5.1.2-1.5-.2-1.5 2-1.5-1.8-3.1-2.4.9a7.7 7.7 0 0 0-2.6-1.5L15.2 2h-3.6l-.4 2.4a7.7 7.7 0 0 0-2.6 1.5l-2.3-.9L4.5 8.1l2 1.5-.1 1.5.1 1.5-2 1.5 1.8 3.1 2.3-.9c.8.6 1.6 1.1 2.6 1.4l.4 2.4h3.6l.4-2.4c1-.3 1.8-.8 2.6-1.4l2.4.9 1.8-3.1z"/></svg><span>设置</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cell">
+    <div class="label">深色 · 状态页（页签随系统转深）</div>
+    <div class="phone dark">
+      <div class="statusbar"><span>9:41</span><div class="sb-r"><div class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></div><span>5G</span><div class="batt"></div></div></div>
+      <div class="hdr">服务器状态</div>
+      <div class="body">
+        <div class="qrcard" style="padding:16px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:10px;height:10px;border-radius:5px;background:#3DD68C"></div>
+            <div style="font-size:17px;font-weight:700">运行中</div>
+            <div style="margin-left:auto;font-size:12px;color:var(--muted)">刚刚更新</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+            <div class="mini" style="background:var(--alt)"><div class="k">在线玩家</div><div class="v">12 / 60</div></div>
+            <div class="mini" style="background:var(--alt)"><div class="k">延迟</div><div class="v">48 ms</div></div>
+            <div class="mini" style="background:var(--alt)"><div class="k">TPS</div><div class="v">20.0</div></div>
+            <div class="mini" style="background:var(--alt)"><div class="k">版本</div><div class="v">1.21.11</div></div>
+          </div>
+        </div>
+        <div class="actions"><div class="btn s">刷新状态</div></div>
+      </div>
+      <div class="tabwrap">
+        <div class="tabbar">
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2 3.6 10v10.2h6V14h4.8v6.2h6V10z"/></svg><span>取码</span>
+          </div>
+          <div class="tab on">
+            <svg viewBox="0 0 24 24"><path d="M12 4.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 6.4c3.4 0 6.2 1.3 7.4 3.1l-2 2c-.7-1.2-2.8-2.2-5.4-2.2s-4.7 1-5.4 2.2l-2-2c1.2-1.8 4-3.1 7.4-3.1z"/></svg><span>状态</span>
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2zm8.3 5.1.2-1.5-.2-1.5 2-1.5-1.8-3.1-2.4.9a7.7 7.7 0 0 0-2.6-1.5L15.2 2h-3.6l-.4 2.4a7.7 7.7 0 0 0-2.6 1.5l-2.3-.9L4.5 8.1l2 1.5-.1 1.5.1 1.5-2 1.5 1.8 3.1 2.3-.9c.8.6 1.6 1.1 2.6 1.4l.4 2.4h3.6l.4-2.4c1-.3 1.8-.8 2.6-1.4l2.4.9 1.8-3.1z"/></svg><span>设置</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cell" style="max-width:360px;padding-top:56px">
+    <div class="label">1.2.0H 改动点</div>
+    <div class="hint">
+      <b>页签控件</b>：改用官方 <code>Tabs</code> + <code>TabContent</code> + <code>BottomTabBarStyle</code>，
+      选中态、图标着色、切换动画都由系统绘制，不再自绘滑块。<br><br>
+      <b>页签图标</b>：<code>TabBarSymbol</code> + <code>SymbolGlyphModifier</code> 包
+      <code>sys.symbol.house_fill</code> 等系统符号，随主题自动反色。<br><br>
+      <b>材质</b>：<code>barBackgroundBlurStyle(BlurStyle.COMPONENT_THICK)</code>，
+      系统组件级毛玻璃，栏高把手势条一起算进去，一直铺到屏幕底。<br><br>
+      <b>手势</b>：<code>scrollable(false)</code>，纵向滑动留给页面内列表，
+      不会上下滑着滑着把页签切走。
+    </div>
+  </div>
+
+</div>
+</body></html>

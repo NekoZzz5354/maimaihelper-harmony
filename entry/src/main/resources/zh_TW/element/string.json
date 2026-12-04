@@ -1,0 +1,352 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "MaimaiHelper Plus 主模組"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "舞萌 DX 二維碼助手"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "MaimaiHelper Plus"
+    },
+    {
+      "name": "tab_home",
+      "value": "主介面"
+    },
+    {
+      "name": "tab_status",
+      "value": "伺服器狀態"
+    },
+    {
+      "name": "tab_settings",
+      "value": "設定"
+    },
+    {
+      "name": "app_title",
+      "value": "MaimaiHelper Plus"
+    },
+    {
+      "name": "qr_expire_in",
+      "value": "有效期限剩餘"
+    },
+    {
+      "name": "qr_next_in",
+      "value": "下次取得"
+    },
+    {
+      "name": "qr_expired_chip",
+      "value": "已失效"
+    },
+    {
+      "name": "qr_waiting_chip",
+      "value": "等待取得"
+    },
+    {
+      "name": "action_fetch",
+      "value": "取得二維碼"
+    },
+    {
+      "name": "action_refetch",
+      "value": "重新取得二維碼"
+    },
+    {
+      "name": "action_parse",
+      "value": "解析二維碼"
+    },
+    {
+      "name": "action_copy",
+      "value": "複製內容"
+    },
+    {
+      "name": "state_idle_title",
+      "value": "還沒有二維碼"
+    },
+    {
+      "name": "state_idle_detail",
+      "value": "點擊下方按鈕向伺服器請求一張"
+    },
+    {
+      "name": "state_loading_title",
+      "value": "正在取得"
+    },
+    {
+      "name": "state_loading_detail",
+      "value": "正在向伺服器請求二維碼圖片"
+    },
+    {
+      "name": "state_expired_title",
+      "value": "二維碼已失效"
+    },
+    {
+      "name": "state_expired_detail",
+      "value": "為安全起見已隱藏，點擊重新取得"
+    },
+    {
+      "name": "state_offline_title",
+      "value": "網路不可用"
+    },
+    {
+      "name": "state_offline_detail",
+      "value": "請檢查網路連線後重試"
+    },
+    {
+      "name": "state_unset_title",
+      "value": "還沒有設定伺服器"
+    },
+    {
+      "name": "state_unset_detail",
+      "value": "到設定裡填寫伺服器位址與金鑰"
+    },
+    {
+      "name": "result_title",
+      "value": "解析結果"
+    },
+    {
+      "name": "settings_connection",
+      "value": "伺服器連線"
+    },
+    {
+      "name": "settings_connection_desc",
+      "value": "位址、金鑰與取碼參數"
+    },
+    {
+      "name": "settings_server_url",
+      "value": "伺服器位址"
+    },
+    {
+      "name": "settings_server_token",
+      "value": "金鑰 Token"
+    },
+    {
+      "name": "settings_auto_refresh",
+      "value": "定時取得"
+    },
+    {
+      "name": "settings_auto_refresh_desc",
+      "value": "按間隔自動換一張新碼"
+    },
+    {
+      "name": "settings_interval",
+      "value": "取得間隔（秒）"
+    },
+    {
+      "name": "settings_ttl",
+      "value": "有效期限（秒）"
+    },
+    {
+      "name": "settings_appearance",
+      "value": "外觀"
+    },
+    {
+      "name": "settings_theme",
+      "value": "主題"
+    },
+    {
+      "name": "theme_auto",
+      "value": "跟隨系統"
+    },
+    {
+      "name": "theme_light",
+      "value": "淺色"
+    },
+    {
+      "name": "theme_dark",
+      "value": "深色"
+    },
+    {
+      "name": "settings_language",
+      "value": "語言"
+    },
+    {
+      "name": "settings_about",
+      "value": "關於"
+    },
+    {
+      "name": "settings_version",
+      "value": "版本"
+    },
+    {
+      "name": "settings_license",
+      "value": "開源許可"
+    },
+    {
+      "name": "settings_license_desc",
+      "value": "GPL-3.0 · 介面為社群修改版"
+    },
+    {
+      "name": "status_title",
+      "value": "舞萌 DX 伺服器狀態"
+    },
+    {
+      "name": "status_loading",
+      "value": "正在讀取狀態"
+    },
+    {
+      "name": "status_error",
+      "value": "狀態取得失敗"
+    },
+    {
+      "name": "status_retry",
+      "value": "重試"
+    },
+    {
+      "name": "status_summary",
+      "value": "概況"
+    },
+    {
+      "name": "status_services",
+      "value": "各項服務"
+    },
+    {
+      "name": "status_latency",
+      "value": "延遲"
+    },
+    {
+      "name": "status_updated",
+      "value": "更新於 %s"
+    },
+    {
+      "name": "status_source",
+      "value": "資料來源：isMaiDown · 公開介面"
+    },
+    {
+      "name": "save",
+      "value": "儲存"
+    },
+    {
+      "name": "cancel",
+      "value": "取消"
+    },
+    {
+      "name": "confirm",
+      "value": "確定"
+    },
+    {
+      "name": "toast_saved",
+      "value": "已儲存"
+    },
+    {
+      "name": "toast_copied",
+      "value": "已複製"
+    },
+    {
+      "name": "toast_copy_failed",
+      "value": "沒有可複製的內容"
+    },
+    {
+      "name": "toast_parse_failed",
+      "value": "沒有辨識到二維碼"
+    },
+    {
+      "name": "toast_fetch_failed",
+      "value": "取得失敗：%s"
+    },
+    {
+      "name": "toast_bad_url",
+      "value": "請填寫完整的 http(s) 位址"
+    },
+    {
+      "name": "expire_hint",
+      "value": "到期後自動隱藏，需要重新取得"
+    },
+    {
+      "name": "parse_local",
+      "value": "本機辨識（Core Vision Kit）"
+    },
+    {
+      "name": "settings_material",
+      "value": "沉浸光感"
+    },
+    {
+      "name": "material_bar_switch",
+      "value": "底部頁籤材質"
+    },
+    {
+      "name": "material_bar_switch_desc",
+      "value": "關閉後頁籤列回到一般毛玻璃"
+    },
+    {
+      "name": "material_level",
+      "value": "裝置等級"
+    },
+    {
+      "name": "material_level_note",
+      "value": "由裝置算力決定，應用無法修改，僅供顯示"
+    },
+    {
+      "name": "material_level_high",
+      "value": "高"
+    },
+    {
+      "name": "material_level_medium",
+      "value": "中"
+    },
+    {
+      "name": "material_level_low",
+      "value": "低"
+    },
+    {
+      "name": "material_level_unknown",
+      "value": "未知"
+    },
+    {
+      "name": "material_style",
+      "value": "材質厚度"
+    },
+    {
+      "name": "material_style_note",
+      "value": "只影響材質厚薄，與上面的裝置等級不是同一件事"
+    },
+    {
+      "name": "material_style_ultra_thin",
+      "value": "極薄"
+    },
+    {
+      "name": "material_style_thin",
+      "value": "薄"
+    },
+    {
+      "name": "material_style_regular",
+      "value": "標準"
+    },
+    {
+      "name": "material_style_thick",
+      "value": "厚"
+    },
+    {
+      "name": "material_style_ultra_thick",
+      "value": "極厚"
+    },
+    {
+      "name": "material_app_state",
+      "value": "應用層級開關"
+    },
+    {
+      "name": "material_state_enable",
+      "value": "已啟用"
+    },
+    {
+      "name": "material_state_disable",
+      "value": "已停用"
+    },
+    {
+      "name": "material_state_default",
+      "value": "跟隨預設"
+    },
+    {
+      "name": "material_state_unknown",
+      "value": "未知"
+    },
+    {
+      "name": "material_unsupported",
+      "value": "目前裝置不支援沉浸光感，頁籤列使用一般毛玻璃"
+    },
+    {
+      "name": "material_disabled_hint",
+      "value": "應用層級已停用（module.json5 的 ohos.arkui.UIMaterial.state），元件層級設定不會生效"
+    }
+  ]
+}

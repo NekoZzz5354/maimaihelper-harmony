@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "vip.cdms.maimaihelper",
+    "vendor": "cdms",
+    "versionCode": 1020102,
+    "versionName": "1.2.1H-Fix2",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}
