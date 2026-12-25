@@ -134,19 +134,6 @@ export struct HomeView {
   build() {
     Scroll() {
       Column({ space: 14 }) {
-        // ---- 倒计时 ----
-        Row({ space: 8 }) {
-          if (this.qrState === 'ready' && this.ttlLeft > 0) {
-            this.countdownChip($r('app.string.qr_expire_in'), this.ttlLeft)
-          }
-          if (this.autoOn && this.nextLeft > 0) {
-            this.countdownChip($r('app.string.qr_next_in'), this.nextLeft)
-          }
-        }
-        .width('100%')
-        .justifyContent(FlexAlign.Center)
-        .height(30)
-
         // ---- 二维码卡片 ----
         Stack() {
           if (this.qrState === 'ready' && this.qrImage.length > 0) {
@@ -225,13 +212,27 @@ export struct HomeView {
             .layoutWeight(1)
             .height(48)
             .fontSize(15)
-            .backgroundColor($r('app.color.brand_tonal'))
+            .backgroundColor(this.qrState === 'ready' ? $r('app.color.brand_tonal') : Color.White)
             .fontColor($r('app.color.brand'))
             .enabled(this.qrState === 'ready' && !this.parseBusy)
-            .opacity(this.qrState === 'ready' ? 1 : 0.45)
             .onClick(() => this.onParse())
         }
         .width('100%')
+
+        // ---- 倒计时 ----
+        if ((this.qrState === 'ready' && this.ttlLeft > 0) || (this.autoOn && this.nextLeft > 0)) {
+          Row({ space: 8 }) {
+            if (this.qrState === 'ready' && this.ttlLeft > 0) {
+              this.countdownChip($r('app.string.qr_expire_in'), this.ttlLeft)
+            }
+            if (this.autoOn && this.nextLeft > 0) {
+              this.countdownChip($r('app.string.qr_next_in'), this.nextLeft)
+            }
+          }
+          .width('100%')
+          .justifyContent(FlexAlign.Center)
+          .height(30)
+        }
 
         // ---- 解析结果 ----
         if (this.qrText.length > 0) {
@@ -280,11 +281,11 @@ export struct HomeView {
             .opacity(0.8)
         }
       }
-      .width('100%')
-      .padding({ left: 16, right: 16, top: 4, bottom: 20 })
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 4, bottom: 20 })
     }
-    .scrollBar(BarState.Off)
-    .width('100%')
-    .height('100%')
+      .scrollBar(BarState.Off)
+      .width('100%')
+      .height('100%')
   }
 }

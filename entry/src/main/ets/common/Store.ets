@@ -10,10 +10,8 @@ export class SettingsData {
   interval: number = 60;
   ttl: number = 300;
   theme: string = 'auto';
-  /** 底部页签是否启用沉浸光感材质（组件级覆盖开关）。 */
-  material: boolean = true;
-  /** 材质厚度键名：ultra_thin | thin | regular | thick | ultra_thick。 */
-  materialStyle: string = 'regular';
+  /** 底部悬浮页签的 HDS 沉浸光感档位，默认跟随系统策略（ADAPTIVE = 10）。 */
+  materialLevel: number = 10;
 }
 
 /**
@@ -44,8 +42,7 @@ export class SettingsStore {
     data.interval = SettingsStore.clamp(Number(store.getSync('interval', 60)), Config.MIN_INTERVAL, 3600);
     data.ttl = SettingsStore.clamp(Number(store.getSync('ttl', 300)), 10, Config.MAX_TTL);
     data.theme = String(store.getSync('theme', 'auto'));
-    data.material = Boolean(store.getSync('material', true));
-    data.materialStyle = String(store.getSync('materialStyle', 'regular'));
+    data.materialLevel = Number(store.getSync('materialLevel', 10));
     return data;
   }
 
@@ -60,8 +57,7 @@ export class SettingsStore {
     store.putSync('interval', SettingsStore.clamp(data.interval, Config.MIN_INTERVAL, 3600));
     store.putSync('ttl', SettingsStore.clamp(data.ttl, 10, Config.MAX_TTL));
     store.putSync('theme', data.theme);
-    store.putSync('material', data.material);
-    store.putSync('materialStyle', data.materialStyle);
+    store.putSync('materialLevel', data.materialLevel);
     store.flush();
   }
 

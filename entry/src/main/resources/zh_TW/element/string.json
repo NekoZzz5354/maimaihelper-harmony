@@ -270,83 +270,47 @@
     },
     {
       "name": "material_level",
-      "value": "裝置等級"
+      "value": "材質等級"
     },
     {
       "name": "material_level_note",
-      "value": "由裝置算力決定，應用無法修改，僅供顯示"
+      "value": "由系統依裝置效能選擇；強、均衡需要 IMMERSIVE 支援"
     },
     {
-      "name": "material_level_high",
-      "value": "高"
+      "name": "material_level_adaptive",
+      "value": "系統自適應"
     },
     {
-      "name": "material_level_medium",
-      "value": "中"
+      "name": "material_level_adaptive_desc",
+      "value": "由系統依裝置效能自動選擇（推薦）"
     },
     {
-      "name": "material_level_low",
-      "value": "低"
+      "name": "material_level_exquisite",
+      "value": "強"
     },
     {
-      "name": "material_level_unknown",
-      "value": "未知"
+      "name": "material_level_exquisite_desc",
+      "value": "完整光效，高效能裝置適用"
     },
     {
-      "name": "material_style",
-      "value": "材質厚度"
+      "name": "material_level_gentle",
+      "value": "均衡"
     },
     {
-      "name": "material_style_note",
-      "value": "只影響材質厚薄，與上面的裝置等級不是同一件事"
+      "name": "material_level_gentle_desc",
+      "value": "視覺與效能折衷"
     },
     {
-      "name": "material_style_ultra_thin",
-      "value": "極薄"
+      "name": "material_level_smooth",
+      "value": "弱"
     },
     {
-      "name": "material_style_thin",
-      "value": "薄"
-    },
-    {
-      "name": "material_style_regular",
-      "value": "標準"
-    },
-    {
-      "name": "material_style_thick",
-      "value": "厚"
-    },
-    {
-      "name": "material_style_ultra_thick",
-      "value": "極厚"
-    },
-    {
-      "name": "material_app_state",
-      "value": "應用層級開關"
-    },
-    {
-      "name": "material_state_enable",
-      "value": "已啟用"
-    },
-    {
-      "name": "material_state_disable",
-      "value": "已停用"
-    },
-    {
-      "name": "material_state_default",
-      "value": "跟隨預設"
-    },
-    {
-      "name": "material_state_unknown",
-      "value": "未知"
+      "name": "material_level_smooth_desc",
+      "value": "低開銷，低階裝置的降級目標"
     },
     {
       "name": "material_unsupported",
-      "value": "目前裝置不支援沉浸光感，頁籤列使用一般毛玻璃"
-    },
-    {
-      "name": "material_disabled_hint",
-      "value": "應用層級已停用（module.json5 的 ohos.arkui.UIMaterial.state），元件層級設定不會生效"
+      "value": "目前裝置不支援 IMMERSIVE 材質：強、均衡已停用並自動回落到弱，頁籤列使用毛玻璃"
     }
   ]
 }

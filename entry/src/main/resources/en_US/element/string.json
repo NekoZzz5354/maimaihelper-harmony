@@ -270,83 +270,47 @@
     },
     {
       "name": "material_level",
-      "value": "Device level"
+      "value": "Material level"
     },
     {
       "name": "material_level_note",
-      "value": "Determined by device hardware, read-only"
+      "value": "Selected by the system; Strong and Balanced require IMMERSIVE support"
     },
     {
-      "name": "material_level_high",
-      "value": "High"
+      "name": "material_level_adaptive",
+      "value": "System adaptive"
     },
     {
-      "name": "material_level_medium",
-      "value": "Medium"
+      "name": "material_level_adaptive_desc",
+      "value": "Chosen automatically for device performance (recommended)"
     },
     {
-      "name": "material_level_low",
-      "value": "Low"
+      "name": "material_level_exquisite",
+      "value": "Strong"
     },
     {
-      "name": "material_level_unknown",
-      "value": "Unknown"
+      "name": "material_level_exquisite_desc",
+      "value": "Full light effect for high-performance devices"
     },
     {
-      "name": "material_style",
-      "value": "Material thickness"
+      "name": "material_level_gentle",
+      "value": "Balanced"
     },
     {
-      "name": "material_style_note",
-      "value": "Affects thickness only, unrelated to the device level above"
+      "name": "material_level_gentle_desc",
+      "value": "Balance between visuals and performance"
     },
     {
-      "name": "material_style_ultra_thin",
-      "value": "Ultra thin"
+      "name": "material_level_smooth",
+      "value": "Light"
     },
     {
-      "name": "material_style_thin",
-      "value": "Thin"
-    },
-    {
-      "name": "material_style_regular",
-      "value": "Regular"
-    },
-    {
-      "name": "material_style_thick",
-      "value": "Thick"
-    },
-    {
-      "name": "material_style_ultra_thick",
-      "value": "Ultra thick"
-    },
-    {
-      "name": "material_app_state",
-      "value": "App-level state"
-    },
-    {
-      "name": "material_state_enable",
-      "value": "Enabled"
-    },
-    {
-      "name": "material_state_disable",
-      "value": "Disabled"
-    },
-    {
-      "name": "material_state_default",
-      "value": "Default"
-    },
-    {
-      "name": "material_state_unknown",
-      "value": "Unknown"
+      "name": "material_level_smooth_desc",
+      "value": "Low overhead, the fallback for lower-end devices"
     },
     {
       "name": "material_unsupported",
-      "value": "Immersive material is not supported on this device"
-    },
-    {
-      "name": "material_disabled_hint",
-      "value": "Disabled at app level (ohos.arkui.UIMaterial.state), per-component settings have no effect"
+      "value": "IMMERSIVE material is not supported: Strong and Balanced are disabled and fall back to Light; the tab bar uses frosted glass"
     }
   ]
 }

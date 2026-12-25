@@ -270,83 +270,47 @@
     },
     {
       "name": "material_level",
-      "value": "设备等级"
+      "value": "材质等级"
     },
     {
       "name": "material_level_note",
-      "value": "由设备算力决定，应用无法修改，仅作展示"
+      "value": "由系统按设备性能选择；强、均衡需要 IMMERSIVE 支持"
     },
     {
-      "name": "material_level_high",
-      "value": "高"
+      "name": "material_level_adaptive",
+      "value": "系统自适应"
     },
     {
-      "name": "material_level_medium",
-      "value": "中"
+      "name": "material_level_adaptive_desc",
+      "value": "由系统按设备性能自动选择（推荐）"
     },
     {
-      "name": "material_level_low",
-      "value": "低"
+      "name": "material_level_exquisite",
+      "value": "强"
     },
     {
-      "name": "material_level_unknown",
-      "value": "未知"
+      "name": "material_level_exquisite_desc",
+      "value": "完整光效，高性能设备适用"
     },
     {
-      "name": "material_style",
-      "value": "材质厚度"
+      "name": "material_level_gentle",
+      "value": "均衡"
     },
     {
-      "name": "material_style_note",
-      "value": "只影响材质的厚薄，与上面的设备等级不是一回事"
+      "name": "material_level_gentle_desc",
+      "value": "视觉与性能折中"
     },
     {
-      "name": "material_style_ultra_thin",
-      "value": "极薄"
+      "name": "material_level_smooth",
+      "value": "弱"
     },
     {
-      "name": "material_style_thin",
-      "value": "薄"
-    },
-    {
-      "name": "material_style_regular",
-      "value": "标准"
-    },
-    {
-      "name": "material_style_thick",
-      "value": "厚"
-    },
-    {
-      "name": "material_style_ultra_thick",
-      "value": "极厚"
-    },
-    {
-      "name": "material_app_state",
-      "value": "应用级开关"
-    },
-    {
-      "name": "material_state_enable",
-      "value": "已启用"
-    },
-    {
-      "name": "material_state_disable",
-      "value": "已禁用"
-    },
-    {
-      "name": "material_state_default",
-      "value": "跟随默认"
-    },
-    {
-      "name": "material_state_unknown",
-      "value": "未知"
+      "name": "material_level_smooth_desc",
+      "value": "低开销，低端设备降级目标"
     },
     {
       "name": "material_unsupported",
-      "value": "当前设备不支持沉浸光感，页签栏使用普通毛玻璃"
-    },
-    {
-      "name": "material_disabled_hint",
-      "value": "应用级已禁用（module.json5 的 ohos.arkui.UIMaterial.state），组件级设置不会生效"
+      "value": "当前设备不支持 IMMERSIVE 材质：强、均衡已禁用并自动回落到弱，页签栏使用毛玻璃"
     }
   ]
 }

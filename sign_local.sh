@@ -16,6 +16,8 @@ VNAME="$(grep -oE '"versionName"[[:space:]]*:[[:space:]]*"[^"]+"' "$PROJ/AppScop
   | head -1 | sed -E 's/.*"([^"]+)"$/\1/')"
 VCODE="$(grep -oE '"versionCode"[[:space:]]*:[[:space:]]*[0-9]+' "$PROJ/AppScope/app.json5" \
   | head -1 | grep -oE '[0-9]+$')"
+BNAME="$(grep -oE '"bundleName"[[:space:]]*:[[:space:]]*"[^"]+"' "$PROJ/AppScope/app.json5" \
+  | head -1 | sed -E 's/.*"([^"]+)"$/\1/')"
 
 IN_HAP="${1:?usage: sign_local.sh <unsigned.hap> <out.hap>}"
 OUT_HAP="${2:?usage: sign_local.sh <unsigned.hap> <out.hap>}"
@@ -76,12 +78,13 @@ if [ ! -f "$KS" ]; then
 fi
 
 echo "== 生成 profile（$VNAME / $VCODE）=="
-python3 - "$PWD" "$SDK_LIB/UnsgnedReleasedProfileTemplate.json" "$VNAME" "$VCODE" <<'PY'
+python3 - "$PWD" "$SDK_LIB/UnsgnedReleasedProfileTemplate.json" "$VNAME" "$VCODE" "$BNAME" <<'PY'
 import json, re, sys, time
 work = sys.argv[1]
 tpl_path = sys.argv[2]
 vname = sys.argv[3]
 vcode = int(sys.argv[4])
+bname = sys.argv[5]
 tpl = json.load(open(tpl_path, encoding='utf-8'))
 
 chain = open(work + '/app-chain.cer', encoding='utf-8').read().replace('\r\n', '\n')
@@ -89,7 +92,7 @@ leaf = re.findall(r'-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----', ch
 now = int(time.time())
 tpl['version-name'] = vname
 tpl['version-code'] = vcode
-tpl['bundle-info']['bundle-name'] = 'vip.cdms.maimaihelper'
+tpl['bundle-info']['bundle-name'] = bname
 tpl['bundle-info']['distribution-certificate'] = leaf + '\n'
 tpl['validity'] = {'not-before': now - 86400, 'not-after': now + 3650 * 86400}
 tpl['uuid'] = '9d2f7c31-4a44-4c1b-9f0e-2b7a15c8d610'

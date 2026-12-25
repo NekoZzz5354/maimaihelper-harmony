@@ -1,8 +1,9 @@
-import { promptAction, SymbolGlyphModifier, uiMaterial } from '@kit.ArkUI';
+import { promptAction, SymbolGlyphModifier } from '@kit.ArkUI';
 import { pasteboard, BusinessError } from '@kit.BasicServicesKit';
 import { i18n } from '@kit.LocalizationKit';
 import { common } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
+import { HdsTabs, HdsTabsController, HdsTabsFloatingStyle, hdsMaterial } from '@kit.UIDesignKit';
 
 import { Config } from '../common/Config';
 import { SettingsData, SettingsStore } from '../common/Store';
@@ -31,16 +32,10 @@ struct Index {
   @State topInset: number = 0;
   @State bottomInset: number = 0;
   private win: window.Window | null = null;
-  private tabs: TabsController = new TabsController();
-  /**
-   * 底部页签栏的沉浸材质；设备不支持或用户关闭时为 undefined，退回原来的毛玻璃。
-   *
-   * <p>材质对象按官方建议在生命周期里建一次，配置变了再重建（见 rebuildBarMaterial），
-   * 不放在 build() 里，否则每次重建都会新造一个对象。
-   */
-  private barMat: uiMaterial.ImmersiveMaterial | undefined = undefined;
-  /** 材质此刻是否真的在生效（支持 + 应用级允许 + 用户开启），属性分支要用到。 */
-  @State private barMaterialOn: boolean = false;
+  private tabs: HdsTabsController = new HdsTabsController();
+  /** 悬浮页签的沉浸光感档位；设置页调整后立即透传给 HDS。 */
+  @StorageLink('hdsTabMaterialLevel') materialLevel: hdsMaterial.MaterialLevel =
+    hdsMaterial.MaterialLevel.ADAPTIVE;
   /** 页签切换时内容的淡入与上移，由 playTabSwitch 驱动。 */
   @State private tabAlpha: number = 1;
   @State private tabShift: number = 0;
@@ -62,10 +57,6 @@ struct Index {
   @State ttlSeconds: number = 300;
   @State theme: string = 'auto';
   @State langTag: string = 'zh-Hans';
-  /** 是否启用底部页签的沉浸材质（组件级覆盖开关）。 */
-  @State matEnabled: boolean = true;
-  /** 材质厚度键名，见 Materials.styleKeys()。 */
-  @State matStyle: string = 'regular';
 
   // 状态页
   @State snapshot: StatusSnapshot = new StatusSnapshot();
@@ -148,7 +139,7 @@ struct Index {
     this.onTabShown(index);
   }
 
-  /** 程序内跳页：走官方 TabsController，标题与页签状态一起跟上。 */
+  /** 程序内跳页：走 HdsTabsController，标题与页签状态一起跟上。 */
   private goTab(index: number): void {
     if (this.tab !== index) {
       this.tab = index;
@@ -174,22 +165,16 @@ struct Index {
     });
   }
 
-  /**
-   * 悬浮页签样式。材质不可用时返回 undefined，让 Tabs 保持原来的全宽栏。
-   *
-   * <p>侧边距与底部间距都按安全区算：手势条区域不再被栏体盖住，
-   * 悬浮栏才有「浮在内容上」而不是「贴死在底边」的观感。
-   */
-  private floatingBar(): FloatingTabBarStyle | undefined {
-    const mat = this.barMat;
-    if (mat === undefined) {
-      return undefined;
-    }
+  /** HDS 原生玻璃悬浮页签：固定悬浮玻璃，使用设置里的沉浸光感档位，保留默认渐变遮罩。 */
+  private floatingBar(): HdsTabsFloatingStyle {
     return {
       barSideMargin: 12,
-      barBottomMargin: 6,
-      maskColor: Color.Transparent,
-      systemMaterial: mat
+      // 窗口铺满屏幕，悬浮栏底边要让开底部手势条 / 三键导航区
+      barBottomMargin: 6 + this.bottomInset,
+      systemMaterialEffect: {
+        materialType: hdsMaterial.MaterialType.IMMERSIVE,
+        materialLevel: this.materialLevel
+      }
     };
   }
 
@@ -212,28 +197,10 @@ struct Index {
     this.autoInterval = data.interval;
     this.ttlSeconds = data.ttl;
     this.theme = data.theme;
-    this.matEnabled = data.material;
-    this.matStyle = data.materialStyle;
-    this.rebuildBarMaterial();
+    this.materialLevel = Materials.normalizeLevel(data.materialLevel);
     if (this.autoOn) {
       this.planNext();
     }
-  }
-
-  /**
-   * 重建页签栏材质。
-   *
-   * <p>开关关掉、设备不支持、或应用级被禁用时都得到 undefined，
-   * floatingBar() 据此退回全宽毛玻璃栏。
-   */
-  private rebuildBarMaterial(): void {
-    if (!this.matEnabled || !Materials.appAllowsComponentOverride()) {
-      this.barMat = undefined;
-      this.barMaterialOn = false;
-      return;
-    }
-    this.barMat = Materials.tabBar(this.matStyle);
-    this.barMaterialOn = this.barMat !== undefined;
   }
 
   private currentSettings(): SettingsData {
@@ -244,8 +211,7 @@ struct Index {
     data.interval = this.autoInterval;
     data.ttl = this.ttlSeconds;
     data.theme = this.theme;
-    data.material = this.matEnabled;
-    data.materialStyle = this.matStyle;
+    data.materialLevel = this.materialLevel;
     return data;
   }
 
@@ -437,9 +403,7 @@ struct Index {
     data.interval = Math.max(Config.MIN_INTERVAL, interval > 0 ? interval : Config.MIN_INTERVAL);
     data.ttl = Math.min(Config.MAX_TTL, ttl > 0 ? ttl : 300);
     data.theme = this.theme;
-    // 材质配置是即时生效的，不在这个表单里，保存时必须原样带上，否则会被重置成默认值
-    data.material = this.matEnabled;
-    data.materialStyle = this.matStyle;
+    data.materialLevel = this.materialLevel;
     SettingsStore.save(data);
     this.applySettings(data);
     if (!auto) {
@@ -462,31 +426,6 @@ struct Index {
     applyColorMode(getContext(this) as common.UIAbilityContext, tag);
   }
 
-  /**
-   * 沉浸材质开关：立即生效并写盘。
-   *
-   * <p>这是「组件级覆盖」——只有在应用级（module.json5 的 metadata）没被 disable 时才有意义，
-   * Material.rebuildBarMaterial 里已经做了这层判断。
-   */
-  private changeMaterial(enabled: boolean): void {
-    if (this.matEnabled === enabled) {
-      return;
-    }
-    this.matEnabled = enabled;
-    this.rebuildBarMaterial();
-    SettingsStore.save(this.currentSettings());
-  }
-
-  /** 材质厚度：立即生效并写盘。只是样式，不是设备等级。 */
-  private changeMaterialStyle(styleKey: string): void {
-    if (this.matStyle === styleKey) {
-      return;
-    }
-    this.matStyle = styleKey;
-    this.rebuildBarMaterial();
-    SettingsStore.save(this.currentSettings());
-  }
-
   private changeLanguage(tag: string): void {
     if (this.langTag === tag) {
       return;
@@ -497,6 +436,16 @@ struct Index {
     } catch (err) {
       // 部分版本不支持运行时切换，下次启动会跟随系统
     }
+  }
+
+  /** 沉浸光感档位：立即生效并写盘；低能力设备上的高等级自动收敛。 */
+  private changeMaterialLevel(level: hdsMaterial.MaterialLevel): void {
+    const next = Materials.normalizeLevel(level);
+    if (this.materialLevel === next) {
+      return;
+    }
+    this.materialLevel = next;
+    SettingsStore.save(this.currentSettings());
   }
 
   private toast(message: ResourceStr): void {
@@ -553,12 +502,8 @@ struct Index {
       .margin({ top: this.topInset })
       .alignItems(VerticalAlign.Center)
 
-      /*
-       * 官方 Tabs：底部页签由系统绘制，选中态、图标着色、切换动画都不再自绘。
-       * 背景有两种模式：材质生效时用沉浸光感（悬浮玻璃栏 + 栏内容重叠），
-       * 否则退回 barBackgroundBlurStyle 的全宽毛玻璃。
-       */
-      Tabs({ barPosition: BarPosition.End, index: this.tab, controller: this.tabs }) {
+      /* 官方 HDS HdsTabs：固定为悬浮沉浸玻璃页签，由系统绘制选中态、着色和切换动画。 */
+      HdsTabs({ barPosition: BarPosition.End, index: this.tab, controller: this.tabs }) {
         TabContent() {
           Column() {
             HomeView({
@@ -588,8 +533,6 @@ struct Index {
           }
           .width('100%')
           .height('100%')
-          // 悬浮栏与内容重叠后，底部要留出栏高，否则最后一行会被玻璃压住
-          .padding({ bottom: this.barMaterialOn ? 56 + this.bottomInset : 0 })
           .opacity(this.tabAlpha)
           .translate({ y: this.tabShift })
         }
@@ -609,8 +552,6 @@ struct Index {
           }
           .width('100%')
           .height('100%')
-          // 悬浮栏与内容重叠后，底部要留出栏高，否则最后一行会被玻璃压住
-          .padding({ bottom: this.barMaterialOn ? 56 + this.bottomInset : 0 })
           .opacity(this.tabAlpha)
           .translate({ y: this.tabShift })
         }
@@ -627,8 +568,7 @@ struct Index {
               ttl: this.ttlSeconds,
               theme: this.theme,
               language: this.langTag,
-              material: this.matEnabled,
-              materialStyle: this.matStyle,
+              materialLevel: this.materialLevel,
               onSave: (url: string, token: string, auto: boolean, interval: number,
                 ttl: number): void => {
                 this.saveSettings(url, token, auto, interval, ttl);
@@ -639,18 +579,13 @@ struct Index {
               onLanguage: (tag: string): void => {
                 this.changeLanguage(tag);
               },
-              onMaterial: (enabled: boolean): void => {
-                this.changeMaterial(enabled);
-              },
-              onMaterialStyle: (styleKey: string): void => {
-                this.changeMaterialStyle(styleKey);
+              onMaterialLevel: (level: hdsMaterial.MaterialLevel): void => {
+                this.changeMaterialLevel(level);
               }
             })
           }
           .width('100%')
           .height('100%')
-          // 悬浮栏与内容重叠后，底部要留出栏高，否则最后一行会被玻璃压住
-          .padding({ bottom: this.barMaterialOn ? 56 + this.bottomInset : 0 })
           .opacity(this.tabAlpha)
           .translate({ y: this.tabShift })
         }
@@ -659,28 +594,11 @@ struct Index {
       .layoutWeight(1)
       .width('100%')
       .barMode(BarMode.Fixed)
-      // 手势条高度算进栏高，材质才铺得到屏幕底
-      .barHeight(56 + this.bottomInset)
-      /*
-       * 沉浸光感只在 barPosition 为 BarPosition.End 的底部 TabBar 生效。
-       * 构造参数里已经给了，这里再显式声明一次，避免被后续属性覆盖后静默失效。
-       */
+      // HDS 沉浸材质要求：底部（BarPosition.End）、横向非 vertical、且开启 barOverlap。
       .barPosition(BarPosition.End)
-      /*
-       * 关键一步（之前漏了，导致材质完全看不出来）：
-       * barOverlap(true) 让页签栏与内容重叠，内容滑到栏下方，材质才有东西可透。
-       * 不设的话栏目区域背后是纯色页面底，玻璃层叠上去跟没有一样。
-       */
-      .barOverlap(this.barMaterialOn)
+      .vertical(false)
+      .barOverlap(true)
       .barFloatingStyle(this.floatingBar())
-      /*
-       * ImmersiveMaterial 会接管背景色/描边/阴影，官方明确不建议再叠 backgroundColor、
-       * blur、shadow。材质生效时把毛玻璃置为 NONE，否则它会盖住材料层。
-       */
-      .barBackgroundBlurStyle(this.barMaterialOn ? BlurStyle.NONE : BlurStyle.COMPONENT_THICK)
-      .barBackgroundColor(Color.Transparent)
-      // 悬浮玻璃栏上再压一条分割线很脏，材质生效时去掉
-      .divider(this.barMaterialOn ? null : { strokeWidth: 0.5, color: $r('app.color.divider') })
       .animationDuration(220)
       // 纵向滑动留给页面里的列表，避免上下滑时被 Tabs 抢去切页
       .scrollable(false)

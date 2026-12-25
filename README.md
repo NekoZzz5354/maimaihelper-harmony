@@ -13,7 +13,7 @@ GET https://mai.chongxi.us/api/bot → 服务器状态 JSON
 
 ## 一、功能对照
 
-| 能力 | Android（2.3.3） | HarmonyOS（1.2.1H-Fix2） |
+| 能力 | Android（2.3.3） | HarmonyOS（1.2.2a） |
 | --- | --- | --- |
 | 取码 | HttpURLConnection 拉图 + Bitmap | `@kit.NetworkKit` 拉字节 → base64 交给 `Image` |
 | 本地识别 | ZXing（打包在 APK 内） | Scan Kit `detectBarcode.decode`（图片落缓存目录识别后立刻删），系统能力，不联网 |
@@ -28,12 +28,12 @@ GET https://mai.chongxi.us/api/bot → 服务器状态 JSON
 
 ## 二、已经构建好的 HAP
 
-`maimaihelper-harmony-1.2.1H-Fix2.hap` 是 **DevEco 工具链真编出来的包**，不是占位文件：
+`maimaihelper-harmony-1.2.2a.hap` 是 **DevEco 工具链真编出来的包**，不是占位文件：
 
 ```
 ets/modules.abc        138,324 B   ArkTS 编译产物（页面 + 三个视图 + EntryAbility 全在里面）
 resources.index         13,255 B   资源索引（三语字符串、深浅色、图标）
-module.json              1,655 B   包名 vip.cdms.maimaihelper / 1.2.1H-Fix2 / versionCode 1020102
+module.json              1,645 B   包名 mai.helper.pro / 1.2.2a / versionCode 1020200
 + 签名块（v1 块级签名，hap-sign-tool verify-app 通过）
 ```
 
@@ -55,8 +55,8 @@ hvigor + 内置 Node 24，Windows 命令行即可，不需要打开图形界面�
 
 ```bash
 hdc list targets                 # 确认设备已连上
-hdc install maimaihelper-harmony-1.2.1H-Fix2.hap
-hdc shell aa start -a EntryAbility -b vip.cdms.maimaihelper
+hdc install maimaihelper-harmony-1.2.2a.hap
+hdc shell aa start -a EntryAbility -b mai.helper.pro
 ```
 
 ## 三、自己重新构建
@@ -118,9 +118,9 @@ java -jar $SDK_LIB/hap-sign-tool.jar sign-app \
 
 | 项 | 值 | 说明 |
 | --- | --- | --- |
-| bundleName | `vip.cdms.maimaihelper` | 与 APK 同包名，两套生态互不冲突 |
-| versionName | `1.2.1H-Fix2` | 鸿蒙独立版本线（`H` 后缀标识 HAP 通道），与 APK 解耦 |
-| versionCode | `1020102` | 编码为 1-02-01-02（主-次-修订-构建），与 Android 的 41 互不相干 |
+| bundleName | `mai.helper.pro` | 独立 HAP 包名，与 Android APK 分开安装 |
+| versionName | `1.2.2a` | 鸿蒙独立版本线（`H` 后缀标识 HAP 通道），与 APK 解耦 |
+| versionCode | `1020200` | 编码为 1-02-01-02（主-次-修订-构建），与 Android 的 41 互不相干 |
 | compileSdk / compatible | `26.0.0` | HarmonyOS API 26；沉浸光感需要它 |
 | deviceTypes | phone / tablet / 2in1 | 手机、平板、PC |
 

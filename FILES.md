@@ -2,7 +2,7 @@
 
 本仓库共 **51 个文件**（含本说明）。下表按目录分组，逐项说明每个文件的作用、关键内容与修改时需要注意的地方。
 
-- 版本基准：`1.2.1H-Fix2`（versionCode `1020102`）
+- 版本基准：`1.2.2a`（versionCode `1020200`）
 - 构建产物（`.hvigor/`、`entry/build/`、`*.hap`）不入库，见文末「被忽略的目录」
 
 ---
@@ -13,7 +13,7 @@
 
 | 文件 | 作用 | 关键内容 / 注意 |
 |---|---|---|
-| `app.json5` | 应用清单：包名、版本、图标、应用名 | `bundleName = vip.cdms.maimaihelper`；`versionName = 1.2.1H-Fix2`、`versionCode = 1020102`。**构建脚本从这里读版本号**，用来命名 HAP 和归档目录，改版本只改这两行 |
+| `app.json5` | 应用清单：包名、版本、图标、应用名 | `bundleName = mai.helper.pro`；`versionName = 1.2.2a`、`versionCode = 1020200`。**构建脚本从这里读版本号**，用来命名 HAP 和归档目录，改版本只改这两行 |
 | `resources/base/element/string.json` | 应用级字符串，仅 1 条 | `app_name`，桌面显示的应用名 |
 | `resources/base/media/app_icon.png` | 应用图标源文件 | 69,360 字节，供 AGC / 打包工具读取 |
 
